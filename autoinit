@@ -1,0 +1,31 @@
+#!/bin/sh
+
+if [ -e configure.ac ]; then
+    echo "Already an autotools project"
+    exit
+fi
+
+cat > configure.ac <<EOF
+AC_INIT([name], [0.0.1])
+AC_CONFIG_AUX_DIR([build-aux])
+
+AC_CONFIG_FILES([Makefile])
+AM_INIT_AUTOMAKE
+
+AC_PROG_CC
+
+AC_OUTPUT
+EOF
+
+cat > Makefile.am <<EOF
+AUTOMAKE_OPTIONS = foreign
+AM_CFLAGS = -Wall -Wextra -Werror -pedantic
+
+bin_PROGRAMS = 
+EOF
+
+cat > .autom4te.cfg <<EOF
+begin-language: "Autoconf-without-aclocal-m4"
+args: --no-cache
+end-language: "Autoconf-without-aclocal-m4"
+EOF
